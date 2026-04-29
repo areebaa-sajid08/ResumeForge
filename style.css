@@ -1,0 +1,9 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+.swal2-confirm {
+    background-color: rgb(110, 70, 151) !important;
+    border-color: rgb(110, 70, 151) !important;
+}

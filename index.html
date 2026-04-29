@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResumeForge | AI-Powered Resume Builder</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #FFFFFF;
+            color: #111827;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #F3F4F6;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #6366F1;
+            border-radius: 4px;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 80px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #4B5563;
+            font-weight: 500;
+            transition: 0.3s;
+            font-size: 15px;
+        }
+
+        .nav-links a:hover {
+            color: #4F46E5;
+        }
+
+        .btn-login {
+            background: transparent;
+            border: 1px solid #E5E7EB;
+            padding: 8px 20px;
+            border-radius: 8px;
+        }
+
+        .btn-signup {
+            background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+            color: white !important;
+            padding: 8px 24px;
+            border-radius: 8px;
+        }
+
+        .hero {
+            padding: 180px 80px 120px;
+            background: linear-gradient(135deg, #F9FAFB 0%, #FFFFFF 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: radial-gradient(circle at 100% 0%, rgba(99, 102, 241, 0.05) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 60px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #E0E7FF 0%, #EDE9FE 100%);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #4F46E5;
+            margin-bottom: 24px;
+        }
+
+        .hero-content h1 {
+            font-size: 56px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, #111827 0%, #4B5563 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            color: #6B7280;
+            line-height: 1.6;
+            margin-bottom: 32px;
+            max-width: 500px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 48px;
+        }
+
+        .btn-primary-gradient {
+            background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+        }
+
+        .btn-primary-gradient:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(79, 70, 229, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #4B5563;
+            padding: 14px 32px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            border: 1px solid #E5E7EB;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-secondary:hover {
+            border-color: #4F46E5;
+            color: #4F46E5;
+        }
+
+        /* .trusted-by {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .trusted-by span {
+            font-size: 14px;
+            color: #9CA3AF;
+            font-weight: 500;
+        }
+
+        .company-logos {
+            display: flex;
+            gap: 24px;
+            opacity: 0.6;
+        }
+
+        .company-logos i {
+            font-size: 24px;
+            color: #9CA3AF;
+        } */
+
+        .hero-image {
+            flex: 1;
+            position: relative;
+        }
+
+        .dashboard-preview {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .preview-header {
+            background: #F9FAFB;
+            padding: 16px;
+            border-bottom: 1px solid #E5E7EB;
+            display: flex;
+            gap: 8px;
+        }
+
+        /* .preview-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #E5E7EB;
+        }
+
+         .preview-dot:nth-child(1) { background: #EF4444; }
+        .preview-dot:nth-child(2) { background: #F59E0B; }
+        .preview-dot:nth-child(3) { background: #10B981; } */
+
+        .preview-content {
+            padding: 24px;
+        }
+
+        .features {
+            padding: 100px 80px;
+            background: white;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 60px;
+        }
+
+        .section-tag {
+            color: #4F46E5;
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+
+        .section-header h2 {
+            font-size: 40px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .section-header p {
+            color: #6B7280;
+            font-size: 18px;
+        }
+
+        /*.features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            padding: 32px;
+            border-radius: 20px;
+            background: white;
+            border: 1px solid #F3F4F6;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            border-color: #E0E7FF;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #EEF2FF 0%, #F5F3FF 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .feature-icon i {
+            font-size: 28px;
+            color: #4F46E5;
+        }
+
+        .feature-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: #6B7280;
+            line-height: 1.5;
+        } */
+
+        .templates {
+            padding: 100px 80px;
+            background: #F9FAFB;
+        }
+
+        .templates-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .template-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #E5E7EB;
+            transition: 0.3s;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .template-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.2);
+            border-color: #C7D2FE;
+        }
+
+        .template-image {
+            width: 100%;
+            height: 320px;
+            overflow: hidden;
+            background: #f0f0f0;
+        }
+
+        .template-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .template-card:hover .template-image img {
+            transform: scale(1.05);
+        }
+
+        .template-info {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+        }
+
+        .template-info h4 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #111827;
+        }
+
+        .template-info p {
+            font-size: 13px;
+            color: #6B7280;
+            margin-top: 4px;
+        }
+
+        .template-btn {
+            background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .template-btn:hover {
+            transform: translateX(3px);
+        }
+
+        /* .stats {
+            padding: 80px;
+            background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 48px;
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 48px;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 8px;
+        }
+
+        .stat-item p {
+            color: rgba(255,255,255,0.8);
+            font-weight: 500;
+        } */
+
+        .cta {
+            padding: 100px 80px;
+            text-align: center;
+            background: #111827;
+        }
+
+        .cta h2 {
+            font-size: 40px;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 16px;
+        }
+
+        .cta p {
+            color: #9CA3AF;
+            font-size: 18px;
+            margin-bottom: 32px;
+        }
+
+        .footer {
+            background: #0F172A;
+            padding: 60px 80px 40px;
+            color: #94A3B8;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 48px;
+            max-width: 1200px;
+            margin: 0 auto;
+            margin-bottom: 48px;
+        }
+
+        .footer-logo {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #818CF8 0%, #C7D2FE 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 16px;
+        }
+
+        .footer-col h4 {
+            color: white;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .footer-col a {
+            display: block;
+            color: #94A3B8;
+            text-decoration: none;
+            margin-bottom: 12px;
+            transition: 0.3s;
+        }
+
+        .footer-col a:hover {
+            color: #818CF8;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 32px;
+            border-top: 1px solid #1E293B;
+        }
+
+        @media (max-width: 1024px) {
+            .navbar {
+                padding: 20px 40px;
+            }
+
+            .hero {
+                padding: 140px 40px 80px;
+            }
+
+            .hero-container {
+                flex-direction: column;
+            }
+
+            /* .features-grid { grid-template-columns: repeat(2, 1fr); } */
+            .templates-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            /* .stats-grid { grid-template-columns: repeat(2, 1fr); } */
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 16px 20px;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .nav-links {
+                gap: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero {
+                padding: 120px 20px 60px;
+            }
+
+            .hero-content h1 {
+                font-size: 36px;
+            }
+
+            /* .features-grid { grid-template-columns: 1fr; } */
+            .templates-grid {
+                grid-template-columns: 1fr;
+            }
+
+            /* .stats-grid { grid-template-columns: 1fr; gap: 32px; } */
+            .cta h2 {
+                font-size: 28px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">ResumeForge</div>
+        <div class="nav-links">
+            <a href="#">Platform</a>
+            <a href="#templates">Templates</a>
+            <a href="#">Pricing</a>
+            <a href="#">Resources</a>
+            <a href="./signup.html" class="btn-login" onclick="window.location.href = 'dashboard.html'">Sign In</a>
+            <a href="#" class="btn-signup" onclick="dashboard()">Create Free Resume <i class="fas fa-arrow-right"></i></a>
+
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="badge">
+                    <i class="fas fa-magic" style="margin-right: 6px;"></i> AI-Powered Resume Builder
+                </div>
+                <h1>Build Your Professional Resume in Minutes</h1>
+                <p>Create ATS-friendly resumes that land interviews. Trusted by 50,000+ job seekers worldwide.</p>
+                <div class="hero-buttons">
+                    <a href="form.html" class="btn-primary-gradient" onclick="window.location.href = 'form.html'">Start Free →</a>
+
+                    <!-- <a href="#" class="btn-secondary"><i class="fas fa-play"></i> Watch Demo</a> -->
+                </div>
+                <!-- <div class="trusted-by">
+                    <span>Trusted by</span>
+                    <div class="company-logos">
+                        <i class="fab fa-google"></i>
+                        <i class="fab fa-microsoft"></i>
+                        <i class="fab fa-amazon"></i>
+                        <i class="fab fa-apple"></i>
+                    </div>
+                </div> -->
+            </div>
+            <div class="hero-image">
+                <img src="https://cdn.pixabay.com/photo/2021/09/15/15/49/resume-6627200_640.jpg" alt="">
+                <!-- <div class="dashboard-preview">
+                    <div class="preview-header">
+                        <div class="preview-dot"></div>
+                        <div class="preview-dot"></div>
+                        <div class="preview-dot"></div>
+                    </div>
+                    <div class="preview-content">
+                        <div style="background: #EEF2FF; padding: 12px; border-radius: 8px; margin-bottom: 16px;">
+                            <strong style="color: #4F46E5;">Sarah Johnson</strong>
+                            <p style="font-size: 12px; color: #6B7280;">Senior Product Manager</p>
+                        </div>
+                        <div style="height: 4px; background: #E5E7EB; margin: 12px 0;"></div>
+                        <div style="height: 4px; background: #E5E7EB; width: 80%; margin: 12px 0;"></div>
+                        <div style="height: 4px; background: #E5E7EB; width: 60%; margin: 12px 0;"></div>
+                    </div> -->
+            </div>
+        </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="section-header">
+            <div class="section-tag">WHY CHOOSE US</div>
+            <h2>Everything you need to create<br>the perfect resume</h2>
+            <p>Powerful features that make resume building effortless and effective</p>
+        </div>
+        <!-- <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-brain"></i></div>
+                <h3>AI Content Generation</h3>
+                <p>Smart suggestions to highlight your achievements and optimize bullet points.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                <h3>ATS Optimization</h3>
+                <p>Get past automated filters with keyword matching and clean formatting.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-palette"></i></div>
+                <h3>20+ Professional Templates</h3>
+                <p>Designer-made templates for every industry and career level.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-file-pdf"></i></div>
+                <h3>Multiple Export Formats</h3>
+                <p>Download as PDF, DOCX, or TXT. Print or share instantly.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-share-alt"></i></div>
+                <h3>Shareable Link</h3>
+                <p>Create a unique URL to share your resume with recruiters.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                <h3>Cloud Storage</h3>
+                <p>Access and edit your resumes from anywhere, anytime.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="templates" class="templates">
+        <div class="section-header">
+            <div class="section-tag">PROFESSIONAL TEMPLATES</div>
+            <h2>Choose from 20+ stunning templates</h2>
+            <p>Designed to impress recruiters at top companies</p>
+        </div>-->
+        <div class="templates-grid">
+            <div class="template-card">
+                <div class="template-image">
+                    <img src="https://template.canva.com/EADaoo0-YZg/1/0/1236w-z6u9ADu1200.jpg"
+                        alt="Modern Professional Resume Template">
+                </div>
+                <div class="template-info">
+                    <div>
+                        <h4>Modern Professional</h4>
+                        <p>Clean & Contemporary Design</p>
+                    </div>
+                    <a href="#" class="template-btn" onclick="template1()">Use →</a>
+                </div>
+            </div>
+
+            <div class="template-card">
+                <div class="template-image">
+                    <img src="https://template.canva.com/EAGmJ13p8zE/1/0/1131w-X9UHTVTOsqQ.jpg"
+                        alt="Corporate Executive Resume Template">
+                </div>
+                <div class="template-info">
+                    <div>
+                        <h4>Corporate Executive</h4>
+                        <p>Elegant & Professional</p>
+                    </div>
+                    <a href="#" class="template-btn" onclick="template2()">Use →</a>
+                </div>
+            </div>
+
+            <div class="template-card">
+                <div class="template-image">
+                    <img src="https://template.canva.com/EAFTi_P5T78/2/0/1131w-kmUFScT38nc.jpg"
+                        alt="Creative Portfolio Resume Template">
+                </div>
+                <div class="template-info">
+                    <div>
+                        <h4>Creative Portfolio</h4>
+                        <p>Bold & Eye-catching</p>
+                    </div>
+                    <a href="#" class="template-btn" onclick="template3()">Use →</a>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 50px;">
+            <a href="#" class="btn-secondary" style="border-color: #C7D2FE; color: #4F46E5;">
+                View All 20+ Templates <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3>50K+</h3>
+                <p>Resumes Created</p>
+            </div>
+            <div class="stat-item">
+                <h3>98%</h3>
+                <p>Satisfaction Rate</p>
+            </div>
+            <div class="stat-item">
+                <h3>3X</h3>
+                <p>More Interview Calls</p>
+            </div>
+            <div class="stat-item">
+                <h3>10 min</h3>
+                <p>Average Creation Time</p>
+            </div>
+        </div>
+    </section> -->
+
+    <section class="cta">
+        <h2>Ready to land your dream job?</h2>
+        <p>Join 50,000+ professionals who got hired using ResumeForge</p>
+        <a href="form.html" class="btn-primary-gradient" onclick="window.location.href = 'dashboard.html'"
+            style="background: linear-gradient(135deg, #F59E0B 0%, #EF4444 100%);">Start Building Now →</a>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-logo">ResumeForge</div>
+                <p style="margin-top: 16px;">Build better resumes.<br>Get hired faster.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Product</h4>
+                <a href="#">Features</a>
+                <a href="#">Templates</a>
+                <a href="#">Pricing</a>
+            </div>
+            <div class="footer-col">
+                <h4>Resources</h4>
+                <a href="#">Blog</a>
+                <a href="#">Guides</a>
+                <a href="#">Support</a>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <a href="#">About</a>
+                <a href="#">Careers</a>
+                <a href="#">Contact</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 ResumeForge. All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

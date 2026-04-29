@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Resume</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 10px;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .wrapper {
+            width: 700px;
+            margin: auto;
+            background: #f5f5f5;
+            padding: 40px 50px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #667eea;
+            margin-bottom: 15px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            letter-spacing: 3px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .header p {
+            font-size: 14px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .contact {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            font-size: 12px;
+            color: #666;
+            margin: 10px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .contact i {
+            margin-right: 5px;
+            color: #667eea;
+        }
+
+        .section {
+            margin-top: 20px;
+        }
+
+        .section h3 {
+            font-size: 13px;
+            letter-spacing: 2px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .line {
+            border-bottom: 1px solid #999;
+            margin: 10px 0 15px;
+        }
+
+        p {
+            font-size: 13px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .item {
+            margin-bottom: 15px;
+        }
+
+        .item-title {
+            font-weight: 600;
+            font-size: 13px;
+            color: #333;
+        }
+
+        .small {
+            font-size: 12px;
+            color: #777;
+            margin-bottom: 5px;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .skills ul {
+            list-style: disc;
+            padding-left: 15px;
+        }
+
+        .skills li {
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .skills div {
+            flex: 1;
+        }
+
+        @media(max-width:768px) {
+            .wrapper {
+                width: 95%;
+                padding: 20px;
+            }
+            .profile-img {
+                width: 100px;
+                height: 100px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="wrapper">
+        <div class="header">
+            <img id="profileImage" class="profile-img" src="" alt="Profile Picture" style="display: none;">
+            <h1 id="name1">YOUR NAME</h1>
+            <p id="title1">Your Profession</p>
+        </div>
+
+        <div class="contact" id="contact1"></div>
+
+        <div class="section">
+            <h3>ABOUT ME</h3>
+            <p id="about"></p>
+            <div class="line"></div>
+        </div>
+
+        <div class="section">
+            <h3>EDUCATION</h3>
+            <div id="education1"></div>
+            <div class="line"></div>
+        </div>
+
+        <div class="section">
+            <h3>WORK EXPERIENCE</h3>
+            <div id="experience1"></div>
+            <div class="line"></div>
+        </div>
+
+        <div class="section">
+            <h3>SKILLS</h3>
+            <div class="skills" id="skills"></div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="app.js"></script>
+    <script>
+        loadTemplate2();
+
+    </script>
+</body>
+
+</html>

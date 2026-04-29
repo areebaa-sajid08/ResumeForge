@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>ResumeForge | Sign Up & Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: white;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .left-section {
+            background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+            padding: 48px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 100%;
+        }
+
+        .logo {
+            margin-bottom: 40px;
+        }
+
+        .logo img {
+            max-width: 180px;
+            filter: brightness(0) invert(1);
+        }
+
+        .left-section h3 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .left-section p {
+            font-size: 16px;
+            opacity: 0.9;
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-list li {
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+        }
+
+        .feature-list li i {
+            width: 24px;
+            font-size: 18px;
+        }
+
+        .right-section {
+            padding: 48px;
+            background: white;
+        }
+
+        .right-section h2 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #6B7280;
+            margin-bottom: 32px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 16px;
+            color: #9CA3AF;
+            font-size: 18px;
+            z-index: 1;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 16px 14px 48px;
+            border: 1px solid #E5E7EB;
+            border-radius: 12px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #4F46E5;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .btn-signup,
+        .btn-login {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 8px;
+        }
+
+        .btn-signup:hover,
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.4);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 24px 0;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #E5E7EB;
+        }
+
+        .divider span {
+            padding: 0 16px;
+            color: #9CA3AF;
+            font-size: 12px;
+        }
+
+        .social-buttons {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .social-btn {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #E5E7EB;
+            border-radius: 12px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #4B5563;
+        }
+
+        .social-btn:hover {
+            border-color: #4F46E5;
+            background: #F9FAFB;
+            transform: translateY(-2px);
+        }
+
+        .switch-link {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 14px;
+            color: #6B7280;
+        }
+
+        .switch-link a {
+            color: #4F46E5;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .switch-link a:hover {
+            text-decoration: underline;
+        }
+
+        .auth-panel {
+            display: block;
+        }
+
+        .auth-panel.hidden-panel {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .left-section {
+                display: none;
+            }
+
+            .right-section {
+                padding: 32px 24px;
+            }
+
+            .right-section h2 {
+                font-size: 28px;
+            }
+
+            .social-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="card">
+            <div class="row g-0">
+                <div class="col-lg-6">
+                    <div class="left-section">
+                        <div class="logo">
+                            <img src="https://freeresumebuilder.live/freeresumebuilder-logo.png" alt="ResumeForge Logo"
+                                onerror="this.src='https://placehold.co/180x60?text=ResumeForge'; this.style.filter='brightness(0) invert(1)'">
+                        </div>
+                        <h3>Build Your Future</h3>
+                        <p>Join thousands of professionals who built their dream resumes with ResumeForge</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check-circle"></i> 20+ Professional Templates</li>
+                            <li><i class="fas fa-check-circle"></i> ATS-Friendly Format</li>
+                            <li><i class="fas fa-check-circle"></i> Smart Content Suggestions</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div id="signupPanel" class="right-section auth-panel">
+                        <h2>Create Account</h2>
+                        <p class="subtitle">Get started with your free resume today</p>
+
+                        <form id="signupForm" action="javascript:void(0);">
+                            <div class="form-group">
+                                <div class="input-group">
+                                    <i class="fas fa-user"></i>
+                                    <input type="text" class="form-control" id="signupName" placeholder="Full Name"
+                                        required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="input-group">
+                                    <i class="fas fa-envelope"></i>
+                                    <input type="email" class="form-control" id="signupEmail"
+                                        placeholder="Email Address" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="input-group">
+                                    <i class="fas fa-lock"></i>
+                                    <input type="password" class="form-control" id="signupPassword"
+                                        placeholder="Password" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="input-group">
+                                    <i class="fas fa-phone"></i>
+                                    <input type="tel" class="form-control" id="signupPhone"
+                                        placeholder="Phone Number (e.g., +92-XXXXXXXXX)" required>
+                                </div>
+                            </div>
+                            <button type="button" class="btn-signup" onclick="handleSignUp()">
+                                <i class="fas fa-arrow-right" style="margin-right: 8px;"></i> Sign Up Now
+                            </button>
+                        </form>
+
+                        <div class="divider"><span>OR</span></div>
+                        <div class="social-buttons">
+                            <button class="social-btn" onclick="socialAlert('Google')"><i class="fab fa-google"
+                                    style="color: #EA4335;"></i> Google</button>
+                            <button class="social-btn" onclick="socialAlert('LinkedIn')"><i class="fab fa-linkedin"
+                                    style="color: #0077B5;"></i> LinkedIn</button>
+                        </div>
+                        <div class="switch-link">
+                            Already have an account? <a id="gotoLoginLink" href="#">Login</a>
+                        </div>
+                    </div>
+
+                    <div id="loginPanel" class="right-section auth-panel hidden-panel">
+                        <h2>Welcome Back!</h2>
+                        <p class="subtitle">Sign in to access your resume dashboard</p>
+
+                        <form id="loginForm" action="javascript:void(0);">
+                            <div class="form-group">
+                                <div class="input-group">
+                                    <i class="fas fa-envelope"></i>
+                                    <input type="email" class="form-control" id="loginEmail" placeholder="Email Address"
+                                        required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="input-group">
+                                    <i class="fas fa-lock"></i>
+                                    <input type="password" class="form-control" id="loginPassword"
+                                        placeholder="Password" required>
+                                </div>
+                            </div>
+                            <button type="button" class="btn-login" onclick="handleLogin()">
+                                <i class="fas fa-sign-in-alt" style="margin-right: 8px;"></i> Login
+                            </button>
+                        </form>
+
+                        <div class="divider"><span>OR</span></div>
+                        <div class="social-buttons">
+                            <button class="social-btn" onclick="socialAlert('Google')"><i class="fab fa-google"
+                                    style="color: #EA4335;"></i> Google</button>
+                            <button class="social-btn" onclick="socialAlert('LinkedIn')"><i class="fab fa-linkedin"
+                                    style="color: #0077B5;"></i> LinkedIn</button>
+                        </div>
+                        <div class="switch-link">
+                            Don't have an account? <a id="gotoSignupLink" href="#">Create Account</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var signupPanel = document.getElementById('signupPanel');
+        var loginPanel = document.getElementById('loginPanel');
+
+        function showSignupPanel() {
+            signupPanel.classList.remove('hidden-panel');
+            loginPanel.classList.add('hidden-panel');
+            document.getElementById('signupName').value = '';
+            document.getElementById('signupEmail').value = '';
+            document.getElementById('signupPassword').value = '';
+            document.getElementById('signupPhone').value = '';
+        }
+
+        function showLoginPanel() {
+            loginPanel.classList.remove('hidden-panel');
+            signupPanel.classList.add('hidden-panel');
+            document.getElementById('loginEmail').value = '';
+            document.getElementById('loginPassword').value = '';
+        }
+
+        document.getElementById('gotoLoginLink').onclick = function () {
+            showLoginPanel();
+            return false;
+        };
+
+        document.getElementById('gotoSignupLink').onclick = function () {
+            showSignupPanel();
+            return false;
+        };
+
+        window.socialAlert = function (provider) {
+            Swal.fire({
+                title: provider + ' Authentication',
+                text: 'This is a demo. In production, you\'d integrate ' + provider + ' OAuth.',
+                icon: "info",
+                confirmButtonColor: "#4F46E5"
+            });
+        };
+
+        function isValidPhone(phone) {
+            var phoneRegex = /^[\+\d][\d\-\s\(\)]{5,20}$/;
+            return phoneRegex.test(phone) || phone.trim().length >= 8;
+        }
+
+        window.handleSignUp = function () {
+            var name = document.getElementById('signupName').value.trim();
+            var email = document.getElementById('signupEmail').value.trim();
+            var password = document.getElementById('signupPassword').value.trim();
+            var telephone = document.getElementById('signupPhone').value.trim();
+
+            if (!name || !email || !password || !telephone) {
+                Swal.fire({
+                    title: "Missing Fields",
+                    text: "Please fill in all fields to create an account!",
+                    icon: "error",
+                    confirmButtonColor: "#4F46E5"
+                });
+                return;
+            }
+
+            var emailPattern = /^[^\s@]+@([^\s@.,]+\.)+[^\s@.,]{2,}$/;
+            if (!emailPattern.test(email)) {
+                Swal.fire({
+                    title: "Invalid Email",
+                    text: "Please enter a valid email address.",
+                    icon: "error",
+                    confirmButtonColor: "#4F46E5"
+                });
+                return;
+            }
+
+            if (password.length < 10) {
+                Swal.fire({
+                    title: "Weak Password",
+                    text: "Password must be at least 10 characters long.",
+                    icon: "error",
+                    confirmButtonColor: "#4F46E5"
+                });
+                return;
+            }
+
+            if (!isValidPhone(telephone)) {
+                Swal.fire({
+                    title: "Phone Number",
+                    text: "Please provide a valid phone number.",
+                    icon: "error",
+                    confirmButtonColor: "#4F46E5"
+                });
+                return;
+            }
+
+            var existingUserRaw = localStorage.getItem("user");
+            if (existingUserRaw) {
+                try {
+                    var existingUser = JSON.parse(existingUserRaw);
+                    if (existingUser && existingUser.email && existingUser.email.toLowerCase() === email.toLowerCase()) {
+                        Swal.fire({
+                            title: "Email Already Registered",
+                            text: "This email already has an account. Please login instead.",
+                            icon: "warning",
+                            confirmButtonColor: "#4F46E5"
+                        }).then(function () {
+                            showLoginPanel();
+                            document.getElementById('loginEmail').value = email;
+                            document.getElementById('loginPassword').focus();
+                        });
+                        return;
+                    }
+                } catch (e) { }
+            }
+
+            var userInfo = {
+                name: name,
+                email: email,
+                password: password,
+                tel: telephone
+            };
+
+            localStorage.setItem("user", JSON.stringify(userInfo));
+            localStorage.setItem("currentUserEmail", email);
+
+            Swal.fire({
+                title: "Welcome, " + name + "!",
+                text: "Account created successfully! Redirecting to your dashboard...",
+                icon: "success",
+                confirmButtonColor: "#7C3AED",
+                timer: 1800,
+                showConfirmButton: true
+            }).then(function () {
+                window.location.href = "index.html";
+            });
+        };
+
+        window.handleLogin = function () {
+            var email = document.getElementById('loginEmail').value.trim();
+            var password = document.getElementById('loginPassword').value.trim();
+
+            if (!email || !password) {
+                Swal.fire({
+                    title: "Required Fields",
+                    text: "Please enter both email and password.",
+                    icon: "error",
+                    confirmButtonColor: "#4F46E5"
+                });
+                return;
+            }
+
+            var storedData = localStorage.getItem("user");
+            if (!storedData) {
+                Swal.fire({
+                    title: "No Account Found",
+                    text: "We couldn't find any registered user. Please create an account first.",
+                    icon: "error",
+                    confirmButtonColor: "#4F46E5"
+                }).then(function () {
+                    showSignupPanel();
+                });
+                return;
+            }
+
+            var userObj = null;
+            try {
+                userObj = JSON.parse(storedData);
+            } catch (e) {
+                Swal.fire({
+                    title: "Error",
+                    text: "Something went wrong. Please try signing up again.",
+                    icon: "error"
+                });
+                return;
+            }
+
+            if (!userObj || !userObj.email) {
+                Swal.fire({
+                    title: "Invalid Data",
+                    text: "User data corrupted. Please sign up again.",
+                    icon: "error"
+                }).then(function () {
+                    localStorage.removeItem("user");
+                    showSignupPanel();
+                });
+                return;
+            }
+
+            if (userObj.email.toLowerCase() === email.toLowerCase() && userObj.password === password) {
+                localStorage.setItem("currentUserEmail", email);
+                localStorage.setItem("currentUserName", userObj.name || email.split('@')[0]);
+                Swal.fire({
+                    title: "Welcome back, " + (userObj.name || 'User') + "!",
+                    text: "Login successful. Redirecting to your resume dashboard.",
+                    icon: "success",
+                    timer: 1600,
+                    showConfirmButton: false,
+                    confirmButtonColor: "#4F46E5"
+                }).then(function () {
+                    window.location.href = "index.html";
+                });
+            } else {
+                Swal.fire({
+                    title: "Login Failed",
+                    text: "Incorrect email or password. Please try again.",
+                    icon: "error",
+                    confirmButtonColor: "#4F46E5"
+                });
+            }
+        };
+
+        window.googleBtn = function () { socialAlert('Google'); };
+        window.linkedInBtn = function () { socialAlert('LinkedIn'); };
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
